@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-action.json
 # https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions
+---
 name: actionlint
 description: ✅ Run actionlint for validating your GitHub Actions workflow files.
 author: Dariusz Porowski
 branding:
   icon: check-circle
   color: gray-dark
+
 inputs:
   version:
     description: actionlint semver version
@@ -82,6 +84,7 @@ outputs:
   cache-hit:
     description: Cache hit
     value: ${{ steps.tool-cache.outputs.cache-hit || false }}
+
 runs:
   using: composite
   steps:
@@ -207,6 +210,7 @@ runs:
         INPUT_REPO_OWNER: "rhysd"
         INPUT_REPO_NAME: "actionlint"
         INPUT_TOOL_SEMVER: ${{ inputs.version }}
+
     - name: Set cache
       if: ${{ inputs.cache == 'true' }}
       id: tool-cache
@@ -214,11 +218,13 @@ runs:
       with:
         path: ${{ steps.environment.outputs.tool-dir-path }}
         key: ${{ format('{0}-{1}-{2}-{3}', steps.environment.outputs.tool-name, steps.environment.outputs.tool-version-semver, runner.os, runner.arch) }}
+
     - name: Install dependencies
       if: ${{ steps.tool-cache.outputs.cache-hit != 'true' }}
       run: npm install --no-save --ignore-scripts --legacy-peer-deps @actions/tool-cache@3.0.1
       shell: ${{ (runner.os == 'Windows' && 'pwsh') || 'bash' }}
       working-directory: ${{ inputs.working-directory }}
+
     - name: Download tool
       uses: chainguard-actions/actions-github-script@3b0d5713a5687799c90a099fd5b352d9c82d36fe # v8.0.0
       if: ${{ steps.tool-cache.outputs.cache-hit != 'true' }}
@@ -254,6 +260,7 @@ runs:
         INPUT_TOOL_DOWNLOAD_URL: ${{ steps.environment.outputs.tool-download-url }}
         INPUT_MATCHER_DOWNLOAD_URL: ${{ steps.environment.outputs.matcher-download-url }}
         INPUT_MATCHER_PATH: ${{ steps.environment.outputs.matcher-path }}
+
     - name: Install tool dependencies
       uses: chainguard-actions/actions-github-script@3b0d5713a5687799c90a099fd5b352d9c82d36fe # v8.0.0
       if: ${{ inputs.pyflakes == 'true' || inputs.shellcheck == 'true' }}
@@ -319,6 +326,7 @@ runs:
       env:
         INPUT_PYFLAKES: ${{ inputs.pyflakes }}
         INPUT_SHELLCHECK: ${{ inputs.shellcheck }}
+
     - name: Run tool
       uses: chainguard-actions/actions-github-script@3b0d5713a5687799c90a099fd5b352d9c82d36fe # v8.0.0
       id: tool-runner
