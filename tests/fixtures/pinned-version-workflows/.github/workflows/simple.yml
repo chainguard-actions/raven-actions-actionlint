@@ -1,9 +1,0 @@
-name: Simple Workflow
-on:
-  push:
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Echo
-        run: echo "hello"

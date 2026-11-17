@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-action.json
 # https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions
+---
 name: actionlint
 description: ✅ Run actionlint for validating your GitHub Actions workflow files.
 author: Dariusz Porowski
 branding:
   icon: check-circle
   color: gray-dark
+
 inputs:
   version:
     description: actionlint semver version
@@ -86,6 +88,7 @@ outputs:
   cache-hit:
     description: Cache hit
     value: ${{ steps.tool-cache.outputs.cache-hit || false }}
+
 runs:
   using: composite
   steps:
@@ -242,6 +245,7 @@ runs:
         INPUT_REPO_NAME: "actionlint"
         INPUT_TOOL_SEMVER: ${{ inputs.version }}
         INPUT_GITHUB_SERVER_URL: ${{ inputs.github-server-url }}
+
     - name: Set cache
       if: ${{ inputs.cache == 'true' }}
       id: tool-cache
@@ -249,13 +253,15 @@ runs:
       with:
         path: ${{ steps.environment.outputs.tool-dir-path }}
         key: ${{ format('{0}-{1}-{2}-{3}', steps.environment.outputs.tool-name, steps.environment.outputs.tool-version-semver, runner.os, runner.arch) }}
+
     - name: Install dependencies
       if: ${{ steps.tool-cache.outputs.cache-hit != 'true' }}
       env:
-        RUNNER_TEMP_PATH: ${{ runner.temp }}
-      run: npm install --prefix "$RUNNER_TEMP_PATH/actionlint-action" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts --legacy-peer-deps @actions/tool-cache@4.0.0
+        NPM_PREFIX: ${{ runner.temp }}/actionlint-action
+      run: npm install --prefix "$NPM_PREFIX" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts --legacy-peer-deps @actions/tool-cache@4.0.0
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+
     - name: Download tool
       uses: chainguard-actions/actions-github-script@90ea3578c9f973abcd1e50255ba3c1cd19216b51 # v9.0.0
       if: ${{ steps.tool-cache.outputs.cache-hit != 'true' }}
@@ -307,6 +313,7 @@ runs:
         INPUT_TOOL_DOWNLOAD_URL: ${{ steps.environment.outputs.tool-download-url }}
         INPUT_MATCHER_DOWNLOAD_URL: ${{ steps.environment.outputs.matcher-download-url }}
         INPUT_MATCHER_PATH: ${{ steps.environment.outputs.matcher-path }}
+
     - name: Install tool dependencies
       uses: chainguard-actions/actions-github-script@90ea3578c9f973abcd1e50255ba3c1cd19216b51 # v9.0.0
       if: ${{ inputs.pyflakes == 'true' || inputs.shellcheck == 'true' }}
@@ -372,6 +379,7 @@ runs:
       env:
         INPUT_PYFLAKES: ${{ inputs.pyflakes }}
         INPUT_SHELLCHECK: ${{ inputs.shellcheck }}
+
     - name: Run tool
       uses: chainguard-actions/actions-github-script@90ea3578c9f973abcd1e50255ba3c1cd19216b51 # v9.0.0
       id: tool-runner
