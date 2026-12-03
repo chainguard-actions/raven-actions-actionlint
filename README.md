@@ -10,6 +10,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 |---------|-----|-----------------|------------------|
 | v2.1.2 | [`v2.1.2`](https://github.com/chainguard-actions/raven-actions-actionlint/tree/v2.1.2) | [`205b530`](https://github.com/raven-actions/actionlint/commit/205b530c5d9fa8f44ae9ed59f341a0db994aa6f8) | [`HARDENING.md`](https://github.com/chainguard-actions/raven-actions-actionlint/blob/v2.1.2/HARDENING.md) |
 | v2.2.0 | [`v2.2.0`](https://github.com/chainguard-actions/raven-actions-actionlint/tree/v2.2.0) | [`3d39aea`](https://github.com/raven-actions/actionlint/commit/3d39aea434753780c3b3d4a1a31c854b4dbf49d7) | [`HARDENING.md`](https://github.com/chainguard-actions/raven-actions-actionlint/blob/v2.2.0/HARDENING.md) |
+| v2.3.0 | [`v2.3.0`](https://github.com/chainguard-actions/raven-actions-actionlint/tree/v2.3.0) | [`b2c0811`](https://github.com/raven-actions/actionlint/commit/b2c081142d48083ced1b35912160cab58b91b816) | [`HARDENING.md`](https://github.com/chainguard-actions/raven-actions-actionlint/blob/v2.3.0/HARDENING.md) |
 
 ## Privacy
 
